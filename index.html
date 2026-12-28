@@ -1,0 +1,706 @@
+z<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucero y Flavio – Nuestra boda</title>
+<meta name="description" content="Lucero y Flavio se casan el sábado 13 de febrero de 2027 en Santa María Malacatepec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F7EEE9;
+  --paper:#FDF8F5;
+  --ink:#3A0D16;
+  --wine:#7A1A2D;
+  --wine-deep:#4A0C18;
+  --muted:#7D5A5F;
+  --line:rgba(122,26,45,.2);
+  --seal:#7E1A2B;
+  /* flores */
+  --rose:#9E2238;
+  --rose-dark:#5E0F1E;
+  --petal:#EBB9BC;
+  --petal-2:#F6D6D4;
+  --leaf:#8C9B78;
+  --leaf-dark:#65744F;
+  --heart:#E9C987;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#2B0810;--paper:#3A111C;--ink:#F3E4DE;--wine:#E8B0AA;--wine-deep:#1E050B;
+    --muted:#C9A8A9;--line:rgba(232,176,170,.22);--seal:#8E2034;
+    --rose:#B8304A;--rose-dark:#6E1526;--petal:#E6A9AE;--petal-2:#F1C9C8;
+    --leaf:#7F8F6B;--leaf-dark:#5C6B48;--heart:#E9C987;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#2B0810;--paper:#3A111C;--ink:#F3E4DE;--wine:#E8B0AA;--wine-deep:#1E050B;
+  --muted:#C9A8A9;--line:rgba(232,176,170,.22);--seal:#8E2034;
+  --rose:#B8304A;--rose-dark:#6E1526;--petal:#E6A9AE;--petal-2:#F1C9C8;
+  --leaf:#7F8F6B;--leaf-dark:#5C6B48;--heart:#E9C987;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  background:var(--ground);color:var(--ink);
+  font-family:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:300;font-size:1rem;line-height:1.7;overflow-x:hidden;
+}
+body.locked{overflow:hidden;height:100%}
+img,svg{max-width:100%}
+a{color:var(--wine)}
+:focus-visible{outline:2px solid var(--petal);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Portada con sobre ---------- */
+.cover{
+  position:fixed;inset:0;z-index:50;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  background:var(--wine-deep);color:#F3E4DE;
+  padding:2rem 1.25rem calc(2rem + env(safe-area-inset-bottom,0px));
+  transition:opacity .9s ease .9s,visibility 0s linear 1.8s;
+}
+.cover.gone{opacity:0;visibility:hidden}
+.cover .corner{width:min(48vw,260px)}
+.cover-for{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.35rem;opacity:.9;text-align:center;line-height:1.3}
+.cover-for span{display:block;font-size:2rem;font-style:normal;letter-spacing:.04em}
+.envelope{
+  position:relative;width:min(80vw,330px);aspect-ratio:3/2;
+  border:0;background:none;cursor:pointer;perspective:900px;color:inherit;z-index:2;
+}
+.env-back,.env-front,.env-flap{position:absolute;inset:0}
+.env-back{background:#5C1020;border-radius:4px}
+.env-card{
+  position:absolute;left:7%;right:7%;top:8%;bottom:8%;
+  background:#FDF8F5;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.6rem;color:#7A1A2D;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1) .45s;
+}
+.env-front{background:#6A1426;border-radius:4px;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env-front::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.14) 50%,transparent 50.4%),
+             linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.14) 50%,transparent 50.4%);
+}
+.env-flap{
+  background:#7A1A2D;border-radius:4px 4px 0 0;clip-path:polygon(0 0,100% 0,50% 56%);
+  transform-origin:top center;transition:transform .6s ease;z-index:3;
+}
+.seal{
+  position:absolute;left:50%;top:52%;z-index:4;
+  width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#A8344A,var(--seal) 55%,#5A0F1D);
+  box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 0 5px rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.35rem;color:#F6D9D3;
+  transition:transform .4s ease,opacity .4s ease;
+}
+.seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(246,217,211,.45)}
+.envelope.open .seal{transform:scale(1.25);opacity:0}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env-card{transform:translateY(-62%)}
+.cover-hint{font-size:.9rem;letter-spacing:.04em;opacity:.75;z-index:2}
+
+/* ---------- Flores ---------- */
+.corner{position:absolute;pointer-events:none;z-index:0}
+.corner.tl{top:0;left:0}
+.corner.tr{top:0;right:0;transform:scaleX(-1)}
+.corner.bl{bottom:0;left:0;transform:scaleY(-1)}
+.corner.br{bottom:0;right:0;transform:scale(-1,-1)}
+.spray{display:block;width:min(86%,340px);margin:0 auto}
+.spray.down{transform:scaleY(-1)}
+.sprig{display:block;width:150px;margin:0 auto 1.2rem}
+
+.petals{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.petal{
+  position:absolute;top:-6vh;width:12px;height:15px;
+  background:var(--petal);border-radius:80% 0 80% 0;opacity:.85;
+  animation:fall linear forwards;
+}
+.petal.b{background:var(--rose);opacity:.7}
+.petal.c{background:var(--petal-2)}
+@keyframes fall{
+  0%{transform:translate(0,0) rotate(0)}
+  25%{transform:translate(28px,28vh) rotate(110deg)}
+  50%{transform:translate(-18px,56vh) rotate(210deg)}
+  75%{transform:translate(24px,82vh) rotate(300deg)}
+  100%{transform:translate(-8px,112vh) rotate(380deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .env-card,.env-flap,.seal{transition:none}
+  .cover{transition:opacity .3s ease,visibility 0s linear .3s}
+  .petals{display:none}
+}
+
+/* ---------- Página ---------- */
+.hero{
+  position:relative;overflow:hidden;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:5rem 1.5rem;
+}
+.hero .corner{width:min(40vw,230px);opacity:.95}
+.hero > *:not(.corner){position:relative;z-index:1}
+.lead{font-size:1rem;letter-spacing:.05em;color:var(--muted);margin:1.6rem 0 .6rem}
+.names{
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;
+  font-size:clamp(3rem,13vw,5.6rem);line-height:.95;letter-spacing:.05em;color:var(--ink);
+}
+.names .amp{display:block;font-style:italic;font-size:.5em;letter-spacing:0;color:var(--rose);margin:.2em 0}
+.date-line{margin:1.8rem 0 1.6rem;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;line-height:1.35}
+.date-line span{display:block;font-size:1rem;font-family:"Mulish",system-ui,sans-serif;color:var(--muted);margin-top:.3rem}
+
+main{max-width:40rem;margin:0 auto;padding:0 1.5rem}
+section{padding:4rem 0;text-align:center}
+h2{
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-style:italic;
+  font-size:clamp(2rem,6vw,2.6rem);line-height:1.15;color:var(--wine);margin-bottom:1.3rem;
+}
+p{max-width:32rem;margin-left:auto;margin-right:auto}
+.muted{color:var(--muted)}
+
+.verse{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.55rem;line-height:1.45}
+.verse-sign{margin-top:1.1rem;color:var(--muted);font-size:.95rem}
+
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:26rem;margin:0 auto}
+.countdown div{padding:.6rem 0}
+.countdown b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(2.2rem,9vw,3rem);line-height:1;color:var(--wine);font-variant-numeric:lining-nums tabular-nums}
+.countdown small{font-size:.85rem;color:var(--muted)}
+
+.places{display:grid;gap:2.5rem}
+.place h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:1.7rem;margin-bottom:.15rem}
+.place .time{color:var(--wine);font-weight:600;margin-bottom:.4rem}
+.btn{
+  display:inline-block;margin-top:1rem;padding:.7rem 1.6rem;
+  border:1px solid var(--wine);border-radius:999px;
+  color:var(--wine);text-decoration:none;font-weight:400;font-size:.95rem;background:transparent;
+  font-family:inherit;cursor:pointer;
+}
+.btn:hover{background:var(--wine);color:var(--paper)}
+.btn.solid{background:var(--wine);color:var(--paper)}
+.btn.solid:hover{opacity:.88}
+.btn:disabled{opacity:.55;cursor:wait}
+
+form{max-width:25rem;margin:1.6rem auto 0;text-align:left;display:grid;gap:1.1rem}
+label{display:grid;gap:.35rem;font-size:.92rem;color:var(--muted)}
+input[type=text],select,textarea{
+  font:inherit;font-weight:400;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem;width:100%;
+}
+textarea{min-height:7rem;resize:vertical}
+.radios{display:flex;gap:.6rem}
+.radios label{flex:1;display:block;cursor:pointer}
+.radios input{position:absolute;opacity:0;width:1px;height:1px}
+.radios span{display:block;text-align:center;padding:.7rem .5rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--paper)}
+.radios input:checked+span{border-color:var(--wine);background:var(--wine);color:var(--paper)}
+.radios input:focus-visible+span{outline:2px solid var(--petal);outline-offset:2px}
+form .btn{justify-self:center;margin-top:.3rem}
+.form-msg{text-align:center;font-size:.9rem;color:var(--wine);min-height:1.4em}
+
+/* Foto */
+.photo-pick{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:.6rem;
+  padding:1rem;border:1px dashed var(--wine);border-radius:8px;background:var(--paper);
+  color:var(--wine);cursor:pointer;font-size:.95rem;
+}
+.photo-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.photo-pick:focus-within{outline:2px solid var(--petal);outline-offset:2px}
+.photo-pick svg{width:22px;height:22px;flex:none}
+.preview{display:none;position:relative}
+.preview.show{display:block}
+.preview img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;display:block}
+.preview button{
+  position:absolute;top:.5rem;right:.5rem;border:0;border-radius:999px;
+  background:rgba(58,13,22,.75);color:#fff;font:inherit;font-size:.85rem;padding:.35rem .8rem;cursor:pointer;
+}
+
+/* Muro de deseos */
+.wall{columns:2 15rem;column-gap:1rem;margin-top:2.5rem;text-align:left}
+.wish{
+  break-inside:avoid;margin:0 0 1rem;background:var(--paper);
+  border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.1rem 1rem;
+}
+.wish img{width:100%;border-radius:8px;display:block;margin-bottom:.8rem;background:var(--line)}
+.wish p{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.2rem;line-height:1.4;margin:0}
+.wish .who{display:block;margin-top:.6rem;font-size:.88rem;color:var(--wine);font-weight:600}
+.wall-empty{column-span:all;text-align:center;color:var(--muted);padding:1rem 0}
+
+/* Música */
+.music{
+  position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;
+  display:none;align-items:center;gap:.55rem;
+  padding:.55rem .95rem .55rem .6rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);color:var(--wine);font:inherit;font-size:.85rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(74,12,24,.18);
+}
+.music.show{display:inline-flex}
+.music .disc{
+  width:30px;height:30px;border-radius:50%;background:var(--wine);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+}
+.music .disc svg{width:14px;height:14px}
+.music.playing .disc{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.music.playing .disc{animation:none}}
+.music .t{display:grid;line-height:1.2;text-align:left}
+.music .t small{color:var(--muted);font-size:.75rem}
+
+footer{position:relative;overflow:hidden;text-align:center;padding:5rem 1.5rem 7rem}
+footer .corner{width:min(34vw,180px);opacity:.9}
+footer > *:not(.corner){position:relative;z-index:1}
+footer .mono-initials{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:2.6rem;color:var(--wine)}
+footer p{font-size:.9rem;color:var(--muted)}
+.reel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:25rem;margin:0 auto;border-radius:12px}
+.reel::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--muted)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-nav{display:flex;align-items:center;justify-content:center;gap:1rem}
+</style>
+</head>
+<body class="locked">
+
+<!-- ====== Dibujos de flores reutilizables ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 40 20">
+      <path d="M1 10 Q18 -3 39 10 Q18 23 1 10Z" style="fill:var(--leaf)"/>
+      <path d="M4 10 Q20 8 35 10" style="fill:none;stroke:var(--leaf-dark);stroke-width:.9"/>
+    </symbol>
+    <symbol id="blossom" viewBox="-20 -20 40 40">
+      <g style="fill:var(--petal)">
+        <ellipse cx="0" cy="-9" rx="7" ry="10"/>
+        <ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-9" rx="7" ry="10" transform="rotate(288)"/>
+      </g>
+      <g style="fill:none;stroke:var(--rose);stroke-width:.7;opacity:.45">
+        <path d="M0 -3 V-14"/><path d="M0 -3 V-14" transform="rotate(72)"/><path d="M0 -3 V-14" transform="rotate(144)"/><path d="M0 -3 V-14" transform="rotate(216)"/><path d="M0 -3 V-14" transform="rotate(288)"/>
+      </g>
+      <circle r="3.6" style="fill:var(--heart)"/>
+    </symbol>
+    <symbol id="rose" viewBox="-20 -20 40 40">
+      <circle r="17" style="fill:var(--rose)"/>
+      <path d="M-15 4 Q-10 15 2 16 Q12 15 16 5" style="fill:none;stroke:var(--rose-dark);stroke-width:1.3;opacity:.7"/>
+      <path d="M-12 -6 Q-3 -15 8 -12 Q15 -8 13 0" style="fill:none;stroke:var(--rose-dark);stroke-width:1.3;opacity:.7"/>
+      <path d="M-1 0 a2.6 2.6 0 1 1 3.5 1.8 a5.5 5.5 0 1 1 -8 -4.4 a9 9 0 1 1 12.5 9.2" style="fill:none;stroke:var(--rose-dark);stroke-width:1.5;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="bud" viewBox="0 0 20 30">
+      <path d="M10 29 V18" style="fill:none;stroke:var(--leaf-dark);stroke-width:1.2"/>
+      <path d="M10 3 Q17 10 13 18 Q10 21 7 18 Q3 10 10 3Z" style="fill:var(--rose)"/>
+      <path d="M7 18 Q4 22 10 22 Q16 22 13 18" style="fill:var(--leaf)"/>
+    </symbol>
+
+    <!-- Ramo de esquina -->
+    <symbol id="bouquet" viewBox="0 0 220 220">
+      <path d="M0 40 Q60 60 120 20 M30 0 Q60 70 20 150" style="fill:none;stroke:var(--leaf-dark);stroke-width:1.2;opacity:.6"/>
+      <use href="#leaf" x="70" y="-6" width="80" height="40" transform="rotate(35 110 14)"/>
+      <use href="#leaf" x="-10" y="95" width="80" height="40" transform="rotate(70 30 115)"/>
+      <use href="#leaf" x="100" y="55" width="70" height="35" transform="rotate(25 135 72)"/>
+      <use href="#leaf" x="45" y="110" width="70" height="35" transform="rotate(75 80 128)"/>
+      <use href="#leaf" x="125" y="5" width="56" height="28" transform="rotate(-10 153 19)"/>
+      <use href="#leaf" x="2" y="150" width="56" height="28" transform="rotate(100 30 164)"/>
+      <use href="#bud" x="150" y="12" width="22" height="33" transform="rotate(60 161 28)"/>
+      <use href="#bud" x="18" y="160" width="22" height="33" transform="rotate(150 29 176)"/>
+      <use href="#rose" x="18" y="18" width="92" height="92"/>
+      <use href="#blossom" x="98" y="30" width="52" height="52"/>
+      <use href="#blossom" x="38" y="98" width="46" height="46"/>
+      <use href="#rose" x="92" y="86" width="40" height="40"/>
+      <use href="#blossom" x="150" y="72" width="26" height="26"/>
+      <use href="#blossom" x="76" y="146" width="24" height="24"/>
+      <circle cx="140" cy="128" r="3.2" style="fill:var(--heart)"/>
+      <circle cx="148" cy="120" r="2.4" style="fill:var(--heart)"/>
+      <circle cx="118" cy="150" r="2.6" style="fill:var(--heart)"/>
+      <circle cx="176" cy="50" r="2.6" style="fill:var(--heart)"/>
+    </symbol>
+
+    <!-- Guirnalda horizontal -->
+    <symbol id="spray" viewBox="0 0 320 90">
+      <path d="M14 60 Q90 40 160 50 Q230 40 306 60" style="fill:none;stroke:var(--leaf-dark);stroke-width:1.1;opacity:.6"/>
+      <use href="#leaf" x="40" y="40" width="56" height="28" transform="rotate(-18 68 54)"/>
+      <use href="#leaf" x="70" y="22" width="56" height="28" transform="rotate(-35 98 36)"/>
+      <use href="#leaf" x="10" y="50" width="46" height="23" transform="rotate(-5 33 61)"/>
+      <use href="#leaf" x="224" y="40" width="56" height="28" transform="rotate(198 252 54)"/>
+      <use href="#leaf" x="194" y="22" width="56" height="28" transform="rotate(215 222 36)"/>
+      <use href="#leaf" x="264" y="50" width="46" height="23" transform="rotate(185 287 61)"/>
+      <use href="#bud" x="22" y="28" width="16" height="24" transform="rotate(-50 30 40)"/>
+      <use href="#bud" x="282" y="28" width="16" height="24" transform="rotate(50 290 40)"/>
+      <use href="#blossom" x="100" y="38" width="38" height="38"/>
+      <use href="#blossom" x="182" y="38" width="38" height="38"/>
+      <use href="#blossom" x="76" y="56" width="22" height="22"/>
+      <use href="#blossom" x="222" y="56" width="22" height="22"/>
+      <use href="#rose" x="130" y="20" width="60" height="60"/>
+      <circle cx="122" cy="30" r="2.6" style="fill:var(--heart)"/>
+      <circle cx="198" cy="30" r="2.6" style="fill:var(--heart)"/>
+      <circle cx="160" cy="84" r="2.2" style="fill:var(--heart)"/>
+    </symbol>
+
+    <!-- Ramita separadora -->
+    <symbol id="sprig" viewBox="0 0 150 30">
+      <path d="M6 15 H58 M92 15 H144" style="fill:none;stroke:var(--leaf-dark);stroke-width:1;opacity:.55"/>
+      <use href="#leaf" x="38" y="5" width="26" height="13" transform="rotate(-20 51 11)"/>
+      <use href="#leaf" x="38" y="12" width="26" height="13" transform="rotate(20 51 18)"/>
+      <use href="#leaf" x="86" y="5" width="26" height="13" transform="rotate(200 99 11)"/>
+      <use href="#leaf" x="86" y="12" width="26" height="13" transform="rotate(160 99 18)"/>
+      <use href="#blossom" x="62" y="2" width="26" height="26"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ====== Portada ====== -->
+<div class="cover" id="cover">
+  <svg class="corner tl" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg class="corner br" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  <p class="cover-for">Con mucho cariño te invitamos<span>Lucero y Flavio</span></p>
+  <button class="envelope" id="envelope" aria-label="Abrir la invitación">
+    <span class="env-back"></span>
+    <span class="env-card" aria-hidden="true">L &amp; F</span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="seal" aria-hidden="true">LF</span>
+  </button>
+  <p class="cover-hint">Toca el sello para abrir</p>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- ====== Música ====== -->
+<audio id="song" src="cancion.mp3" loop preload="none"></audio>
+<button class="music" id="music" type="button" aria-pressed="false">
+  <span class="disc" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12a3 3 0 1 1-2-2.83V7.4L11 8.7V18a3 3 0 1 1-2-2.83Z"/></svg>
+  </span>
+  <span class="t"><span id="music-label">Pausar música</span><small>14 de Febrero (versión mariachi)</small></span>
+</button>
+
+<!-- ====== Inicio ====== -->
+<header class="hero">
+  <svg class="corner tl" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg class="corner br" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
+  <p class="lead">Con la bendición de Dios y de nuestras familias</p>
+  <h1 class="names">LUCERO<span class="amp">&amp;</span>FLAVIO</h1>
+  <p class="date-line">Sábado 13 de febrero de 2027<span>Santa María Malacatepec</span></p>
+  <svg class="spray down" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
+</header>
+
+<main id="main">
+  <section>
+    <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
+    <p class="verse">Después de tantos caminos, elegimos andar el resto juntos. Nos haría muy felices que nos acompañes ese día.</p>
+    <p class="verse-sign">Lucero y Flavio</p>
+  </section>
+
+  <section aria-labelledby="t-cuenta">
+    <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2 id="t-cuenta">Faltan</h2>
+    <div class="countdown">
+      <div><b id="cd-d">0</b><small>días</small></div>
+      <div><b id="cd-h">0</b><small>horas</small></div>
+      <div><b id="cd-m">0</b><small>minutos</small></div>
+      <div><b id="cd-s">0</b><small>segundos</small></div>
+    </div>
+    <a class="btn" id="cal" target="_blank" rel="noopener">Agregar a mi calendario</a>
+  </section>
+
+  <section aria-labelledby="t-donde">
+    <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2 id="t-donde">Dónde y cuándo</h2>
+    <div class="places">
+      <div class="place">
+        <h3>Ceremonia civil</h3>
+        <p class="time">2:00 p. m.</p>
+        <p>C. Independencia 137, Tizetla</p>
+        <p class="muted">72850 Santa María Malacatepec, Pue.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=C.+Independencia+137%2C+Tizetla%2C+72850+Santa+Mar%C3%ADa+Malacatepec%2C+Pue.">Ver ubicación</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-fotos">
+    <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2 id="t-fotos">Nuestras fotos</h2>
+    <div class="reel" id="reel" tabindex="0" role="region" aria-label="Carrete de fotos">
+      <figure class="slide"><span>Foto 1</span><img src="foto1.jpg" alt="Lucero y Flavio, foto 1" onerror="this.remove()"></figure>
+      <figure class="slide"><span>Foto 2</span><img src="foto2.jpg" alt="Lucero y Flavio, foto 2" onerror="this.remove()"></figure>
+      <figure class="slide"><span>Foto 3</span><img src="foto3.jpg" alt="Lucero y Flavio, foto 3" onerror="this.remove()"></figure>
+      <figure class="slide"><span>Foto 4</span><img src="foto4.jpg" alt="Lucero y Flavio, foto 4" onerror="this.remove()"></figure>
+      <figure class="slide"><span>Foto 5</span><img src="foto5.jpg" alt="Lucero y Flavio, foto 5" onerror="this.remove()"></figure>
+    </div>
+    <div class="reel-nav">
+      <button class="btn" type="button" id="reel-prev">Anterior</button>
+      <span id="reel-n">1 de 5</span>
+      <button class="btn" type="button" id="reel-next">Siguiente</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-deseos">
+    <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2 id="t-deseos">Buenos deseos</h2>
+    <p>Déjanos unas palabras o comparte una foto con nosotros. Las guardaremos con mucho cariño.</p>
+    <form id="wish-form" novalidate>
+      <label>Tu nombre
+        <input id="w-name" type="text" autocomplete="name" maxlength="60">
+      </label>
+      <label>Tu mensaje
+        <textarea id="w-text" maxlength="500"></textarea>
+      </label>
+      <div class="photo-pick" id="pick">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+        <span>Agregar una foto (opcional)</span>
+        <input id="w-photo" type="file" accept="image/*" aria-label="Agregar una foto (opcional)">
+      </div>
+      <div class="preview" id="preview">
+        <img id="preview-img" alt="Vista previa de tu foto">
+        <button type="button" id="preview-remove">Quitar foto</button>
+      </div>
+      <button class="btn solid" type="submit" id="w-send">Enviar mis buenos deseos</button>
+      <p class="form-msg" id="w-msg" role="status"></p>
+    </form>
+    <div class="wall" id="wall" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <svg class="corner bl" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg class="corner br" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  <p class="mono-initials">L &amp; F</p>
+  <p>13 de febrero de 2027</p>
+</footer>
+
+<script>
+(function(){
+  /* ============ DATOS EDITABLES ============ */
+  var EVENT = new Date("2027-02-13T14:00:00-06:00");   // fecha y hora de la ceremonia civil (primer evento)
+  var COUPLE = "Lucero y Flavio";
+  var LUGAR = "Santa María Malacatepec";
+  // Pega aquí la URL de tu Apps Script (termina en /exec). Si la dejas vacía,
+  // los mensajes solo se ven en el teléfono de quien los escribe (modo prueba).
+  var SCRIPT_URL = "https://script.google.com/u/0/home/projects/1X-w_0LwsZW0s3-bui-N9VEcHh62zTxgFzDcX7ZMik5NitOaks5dfBmnN/edit";
+  /* ========================================= */
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Pétalos al abrir ---- */
+  function petals(){
+    if (reduced) return;
+    var box = document.getElementById("petals");
+    var kinds = ["", "b", "c"];
+    for (var i = 0; i < 22; i++){
+      var p = document.createElement("span");
+      p.className = "petal " + kinds[i % 3];
+      var size = 9 + Math.random() * 9;
+      p.style.left = (Math.random() * 100) + "vw";
+      p.style.width = size + "px";
+      p.style.height = (size * 1.25) + "px";
+      p.style.animationDuration = (7 + Math.random() * 6) + "s";
+      p.style.animationDelay = (Math.random() * 4) + "s";
+      box.appendChild(p);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 18000);
+  }
+
+  /* ---- Música ---- */
+  var song = document.getElementById("song");
+  var musicBtn = document.getElementById("music");
+  var musicLabel = document.getElementById("music-label");
+  var songOk = true;
+  song.addEventListener("error", function(){ songOk = false; musicBtn.classList.remove("show"); });
+  function setPlaying(on){
+    musicBtn.classList.toggle("playing", on);
+    musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    musicLabel.textContent = on ? "Pausar música" : "Escuchar música";
+  }
+  song.addEventListener("play", function(){ setPlaying(true); });
+  song.addEventListener("pause", function(){ setPlaying(false); });
+  musicBtn.addEventListener("click", function(){
+    if (song.paused) song.play().catch(function(){}); else song.pause();
+  });
+
+  /* ---- Portada ---- */
+  var cover = document.getElementById("cover");
+  var env = document.getElementById("envelope");
+  env.addEventListener("click", function(){
+    if (env.classList.contains("open")) return;
+    env.classList.add("open");
+    cover.classList.add("gone");
+    document.body.classList.remove("locked");
+    window.scrollTo(0, 0);
+    setTimeout(petals, reduced ? 0 : 1100);
+    if (songOk){
+      musicBtn.classList.add("show");
+      setPlaying(false);
+      song.play().catch(function(){ /* el navegador no dejó reproducir; queda el botón */ });
+    }
+  });
+
+  /* ---- Cuenta regresiva ---- */
+  var cd = ["cd-d","cd-h","cd-m","cd-s"].map(function(i){ return document.getElementById(i); });
+  function tick(){
+    var s = Math.max(0, Math.floor((EVENT - new Date()) / 1000));
+    [Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60]
+      .forEach(function(v,i){ cd[i].textContent = v; });
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- Calendario ---- */
+  function fmt(d){ return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""); }
+  var end = new Date(EVENT.getTime() + 12 * 3600 * 1000);
+  document.getElementById("cal").href =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=" + encodeURIComponent("Boda de " + COUPLE) +
+    "&dates=" + fmt(EVENT) + "/" + fmt(end) +
+    "&location=" + encodeURIComponent(LUGAR);
+
+  /* ---- Carrete de fotos ---- */
+  var reel = document.getElementById("reel");
+  function actual(){ return Math.round(reel.scrollLeft / (reel.clientWidth + 16)); }
+  function ir(d){
+    var i = (actual() + d + 5) % 5;
+    reel.scrollTo({ left: i * (reel.clientWidth + 16), behavior: reduced ? "auto" : "smooth" });
+  }
+  document.getElementById("reel-prev").addEventListener("click", function(){ ir(-1); });
+  document.getElementById("reel-next").addEventListener("click", function(){ ir(1); });
+  reel.addEventListener("scroll", function(){ document.getElementById("reel-n").textContent = (actual() + 1) + " de 5"; });
+
+  /* ---- Buenos deseos ---- */
+  var wall = document.getElementById("wall");
+  var photoInput = document.getElementById("w-photo");
+  var preview = document.getElementById("preview");
+  var previewImg = document.getElementById("preview-img");
+  var wMsg = document.getElementById("w-msg");
+  var sendBtn = document.getElementById("w-send");
+  var photoData = "";
+  var localItems = [];
+
+  function renderWall(items){
+    wall.innerHTML = "";
+    if (!items.length){
+      var empty = document.createElement("p");
+      empty.className = "wall-empty";
+      empty.textContent = "Aún no hay mensajes. ¡Sé la primera persona en escribirnos!";
+      wall.appendChild(empty);
+      return;
+    }
+    items.forEach(function(it){
+      var card = document.createElement("article");
+      card.className = "wish";
+      var foto = String(it.foto || "");
+      if (/^https:\/\/(drive\.google\.com|lh\d\.googleusercontent\.com)\//.test(foto) || /^data:image\//.test(foto)){
+        var img = document.createElement("img");
+        img.src = foto; img.loading = "lazy";
+        img.alt = "Foto compartida por " + (it.nombre || "un invitado");
+        img.addEventListener("error", function(){ img.remove(); });
+        card.appendChild(img);
+      }
+      if (it.mensaje){
+        var p = document.createElement("p");
+        p.textContent = it.mensaje;
+        card.appendChild(p);
+      }
+      var who = document.createElement("span");
+      who.className = "who";
+      who.textContent = it.nombre || "Invitado";
+      card.appendChild(who);
+      wall.appendChild(card);
+    });
+  }
+
+  function loadWall(){
+    if (!SCRIPT_URL){ renderWall(localItems); return; }
+    wall.innerHTML = '<p class="wall-empty">Cargando mensajes…</p>';
+    fetch(SCRIPT_URL)
+      .then(function(r){ return r.json(); })
+      .then(function(d){ renderWall(d && d.items ? d.items : []); })
+      .catch(function(){ wall.innerHTML = '<p class="wall-empty">No pudimos cargar los mensajes. Recarga la página para intentarlo de nuevo.</p>'; });
+  }
+
+  // Reduce la foto antes de enviarla (máx. 1400 px, JPEG)
+  function shrink(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var max = 1400, w = img.naturalWidth, h = img.naturalHeight;
+        var k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(); };
+      img.src = url;
+    });
+  }
+
+  photoInput.addEventListener("change", function(){
+    var f = photoInput.files && photoInput.files[0];
+    if (!f) return;
+    wMsg.textContent = "Preparando tu foto…";
+    shrink(f).then(function(data){
+      photoData = data;
+      previewImg.src = data;
+      preview.classList.add("show");
+      wMsg.textContent = "";
+    }).catch(function(){
+      photoData = "";
+      wMsg.textContent = "No pudimos leer esa foto. Prueba con otra en formato JPG o PNG.";
+    });
+  });
+  document.getElementById("preview-remove").addEventListener("click", function(){
+    photoData = ""; photoInput.value = ""; preview.classList.remove("show");
+  });
+
+  document.getElementById("wish-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nombre = document.getElementById("w-name").value.trim();
+    var mensaje = document.getElementById("w-text").value.trim();
+    if (!nombre){ wMsg.textContent = "Escribe tu nombre."; document.getElementById("w-name").focus(); return; }
+    if (!mensaje && !photoData){ wMsg.textContent = "Escribe un mensaje o agrega una foto."; return; }
+
+    var done = function(){
+      document.getElementById("w-text").value = "";
+      photoData = ""; photoInput.value = ""; preview.classList.remove("show");
+      wMsg.textContent = "¡Gracias! Tu mensaje ya está en el muro.";
+      sendBtn.disabled = false; sendBtn.textContent = "Enviar mis buenos deseos";
+    };
+
+    if (!SCRIPT_URL){
+      localItems.unshift({ nombre: nombre, mensaje: mensaje, foto: photoData });
+      renderWall(localItems); done(); return;
+    }
+
+    sendBtn.disabled = true; sendBtn.textContent = "Enviando…"; wMsg.textContent = "";
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ nombre: nombre, mensaje: mensaje, foto: photoData })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || !d.ok){
+        sendBtn.disabled = false; sendBtn.textContent = "Enviar mis buenos deseos";
+        wMsg.textContent = (d && d.error) || "No se pudo enviar. Inténtalo de nuevo.";
+        return;
+      }
+      done(); loadWall();
+    })
+    .catch(function(){
+      sendBtn.disabled = false; sendBtn.textContent = "Enviar mis buenos deseos";
+      wMsg.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.";
+    });
+  });
+
+  loadWall();
+})();
+</script>
+</body>
+</html>
