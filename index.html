@@ -566,7 +566,7 @@ main section>.flor{position:absolute;bottom:0;width:80px;pointer-events:none;opa
 <script>
 (function(){
   /* ============ DATOS EDITABLES ============ */
-  var EVENT = new Date("2027-02-13T14:00:00-06:00");   // fecha y hora de la ceremonia civil (primer evento)
+  var EVENT = new Date("2027-02-13T15:00:00-06:00");   // fecha y hora de la ceremonia civil (primer evento)
   var COUPLE = "Lucero y Flavio";
   var LUGAR = "Santa María Malacatepec";
   // Pega aquí la URL de tu Apps Script (termina en /exec). Si la dejas vacía,
@@ -640,7 +640,7 @@ main section>.flor{position:absolute;bottom:0;width:80px;pointer-events:none;opa
 
   /* ---- Calendario ---- */
   function fmt(d){ return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""); }
-  var end = new Date(EVENT.getTime() + 12 * 3600 * 1000);
+  var end = new Date(EVENT.getTime() + 11 * 3600 * 1000);
   document.getElementById("cal").href =
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" + encodeURIComponent("Boda de " + COUPLE) +
