@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lobster&display=swap");
 :root{
   --ground:#F7EEE9;
   --paper:#FDF8F5;
@@ -262,6 +263,62 @@ footer p{font-size:.9rem;color:var(--muted)}
 .slide{position:relative;flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--muted)}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel-nav{display:flex;align-items:center;justify-content:center;gap:1rem}
+
+/* ---------- Acabado elegante ---------- */
+:root{--gold:#B8924A}
+body{background-image:radial-gradient(circle at 15% 20%,rgba(235,185,188,.22),transparent 45%),radial-gradient(circle at 85% 70%,rgba(184,146,74,.14),transparent 45%);background-attachment:scroll}
+main section{position:relative;background:var(--paper);margin:1.75rem auto;padding:3rem 1.4rem;border:1px solid var(--gold);border-radius:180px 180px 18px 18px;box-shadow:0 14px 34px rgba(74,12,24,.10)}
+main section::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:172px 172px 12px 12px;pointer-events:none}
+main section>*{position:relative}
+h2{font-style:italic;color:var(--wine)}
+h2::after{content:"";display:block;width:70px;height:1px;margin:.7rem auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.names .amp{color:var(--gold)}
+.countdown div{border:1px solid var(--gold);border-radius:999px;background:var(--ground);padding:1rem 0}
+.countdown b{font-size:clamp(1.7rem,7vw,2.6rem)}
+.countdown small{font-size:.72rem}
+.countdown+.btn{margin-top:1.6rem}
+.btn{box-shadow:0 4px 12px rgba(74,12,24,.12);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.reel{padding:0}
+.slide{border:8px solid #fff;box-shadow:inset 0 0 0 1px var(--gold)}
+.reel-nav{margin-top:1rem;flex-wrap:wrap;gap:.6rem}
+.reel-nav .btn{padding:.5rem 1rem;margin:0}
+.wish{border-top:3px solid var(--gold)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    main section{animation:aparecer linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    @keyframes aparecer{from{opacity:.2;translate:0 40px}to{opacity:1;translate:0 0}}
+  }
+}
+.rol{margin-top:1.8rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.persona{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;line-height:1.5}
+.verse-sign,footer .mono-initials{font-family:"Alex Brush",cursive;font-style:normal;font-weight:400;letter-spacing:0;text-transform:none}
+.names{line-height:1.15}
+.verse-sign{font-size:2.2rem}
+.cal{max-width:22rem;margin:0 auto 2.5rem}
+.cal p{font-family:"Alex Brush",cursive;font-size:2.3rem;color:var(--wine);border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;justify-items:center;row-gap:.35rem;font-size:.9rem}
+.cal-g>*{width:2rem;height:2rem;display:flex;align-items:center;justify-content:center}
+.cal-g b{font-weight:400;color:var(--muted);width:100%;border-bottom:2px solid var(--wine)}
+.cal-g .dia{position:relative;isolation:isolate;color:var(--paper);font-weight:600}
+.cal-g .dia::before{content:"\2665\FE0E";position:absolute;z-index:-1;font-size:2.9rem;line-height:1;color:var(--wine)}
+@font-face{font-family:"Peach Club";src:url("PeachClub.ttf") format("truetype");font-display:swap}
+.names,.cover-for span.novios,.env-card.novios{font-family:"Peach Club","Lobster",cursive;font-style:normal;font-weight:400;letter-spacing:0;text-transform:none}
+.cover-for span.novios{font-size:2.6rem;margin-top:.4rem}
+.cover .marco{position:absolute;inset:14px;border:1px solid #B8924A;outline:1px solid rgba(184,146,74,.5);outline-offset:4px;pointer-events:none}
+.envelope{filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));margin:1.5rem 0}
+.env-front{box-shadow:inset 0 0 0 2px #B8924A}
+.env-flap{background:linear-gradient(#8E2438,#6A1426);border-top:3px solid #D9B96E}
+.env-card{border:1px solid #B8924A;box-shadow:inset 0 0 0 4px #FDF8F5,inset 0 0 0 5px #D9B96E}
+.seal{box-shadow:0 0 0 3px #D9B96E,0 4px 10px rgba(0,0,0,.4)}
+.env-ramo{position:absolute;width:42%;z-index:5;pointer-events:none;transition:opacity .4s}
+.env-ramo.izq{left:-12%;top:-20%}
+.env-ramo.der{right:-12%;bottom:-20%;rotate:180deg}
+.envelope.open .env-ramo{opacity:0}
+main section{padding-bottom:5rem}
+main section>.flor{position:absolute;bottom:0;width:80px;pointer-events:none;opacity:.9}
+.flor.izq{left:0;transform:scaleY(-1);border-radius:0 0 0 14px}
+.flor.der{right:0;transform:scale(-1,-1)}
 </style>
 </head>
 <body class="locked">
@@ -356,15 +413,18 @@ footer p{font-size:.9rem;color:var(--muted)}
 
 <!-- ====== Portada ====== -->
 <div class="cover" id="cover">
+  <svg class="corner tr" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="corner bl" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  <span class="marco" aria-hidden="true"></span>
   <svg class="corner tl" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   <svg class="corner br" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
-  <p class="cover-for">Con mucho cariño te invitamos<span>Lucero y Flavio</span></p>
+  <p class="cover-for">Con mucho cariño te invitamos<span class="novios">Lucero Y Flavio</span></p>
   <button class="envelope" id="envelope" aria-label="Abrir la invitación">
     <span class="env-back"></span>
-    <span class="env-card" aria-hidden="true">L &amp; F</span>
+    <span class="env-card novios" aria-hidden="true">L Y F</span>
     <span class="env-front"></span>
     <span class="env-flap"></span>
     <span class="seal" aria-hidden="true">LF</span>
+    <svg class="env-ramo izq" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="env-ramo der" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   </button>
   <p class="cover-hint">Toca el sello para abrir</p>
 </div>
@@ -382,11 +442,12 @@ footer p{font-size:.9rem;color:var(--muted)}
 
 <!-- ====== Inicio ====== -->
 <header class="hero">
+  <svg class="corner tr" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="corner bl" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   <svg class="corner tl" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   <svg class="corner br" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
   <p class="lead">Con la bendición de Dios y de nuestras familias</p>
-  <h1 class="names">LUCERO<span class="amp">&amp;</span>FLAVIO</h1>
+  <h1 class="names">Lucero<span class="amp">Y</span>Flavio</h1>
   <p class="date-line">Sábado 13 de febrero de 2027<span>Santa María Malacatepec</span></p>
   <svg class="spray down" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
 </header>
@@ -396,10 +457,29 @@ footer p{font-size:.9rem;color:var(--muted)}
     <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
     <p class="verse">Después de tantos caminos, elegimos andar el resto juntos. Nos haría muy felices que nos acompañes ese día.</p>
     <p class="verse-sign">Lucero y Flavio</p>
+    <svg class="flor izq" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="flor der" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   </section>
+  <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
+
+  <section aria-labelledby="t-padres">
+    <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2 id="t-padres">Con la bendición de nuestros padres</h2>
+    <p class="rol">Padres de la novia</p>
+    <p class="persona">Gregorio Ramírez Palacios</p>
+    <p class="persona">Adriana López García</p>
+    <p class="rol">Padres del novio</p>
+    <p class="persona">Delfino Ramírez Varela</p>
+    <p class="persona">Leticia Bueno Jaimez</p>
+    <p class="rol">Padrinos de velación</p>
+    <p class="persona">Norberto Palacios Pastrana</p>
+    <p class="persona">Leticia Conde Morales</p>
+    <svg class="flor izq" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="flor der" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
+  </section>
+  <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
 
   <section aria-labelledby="t-cuenta">
     <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="cal" role="img" aria-label="Febrero 2027: la boda es el sábado 13"><p>Febrero 2027</p><div class="cal-g"><b>Lu</b><b>Ma</b><b>Mi</b><b>Ju</b><b>Vi</b><b>Sá</b><b>Do</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class="dia">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div></div>
     <h2 id="t-cuenta">Faltan</h2>
     <div class="countdown">
       <div><b id="cd-d">0</b><small>días</small></div>
@@ -408,7 +488,9 @@ footer p{font-size:.9rem;color:var(--muted)}
       <div><b id="cd-s">0</b><small>segundos</small></div>
     </div>
     <a class="btn" id="cal" target="_blank" rel="noopener">Agregar a mi calendario</a>
+    <svg class="flor izq" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="flor der" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   </section>
+  <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
 
   <section aria-labelledby="t-donde">
     <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
@@ -422,7 +504,9 @@ footer p{font-size:.9rem;color:var(--muted)}
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=C.+Independencia+137%2C+Tizetla%2C+72850+Santa+Mar%C3%ADa+Malacatepec%2C+Pue.">Ver ubicación</a>
       </div>
     </div>
+    <svg class="flor izq" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="flor der" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   </section>
+  <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
 
   <section aria-labelledby="t-fotos">
     <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
@@ -439,7 +523,9 @@ footer p{font-size:.9rem;color:var(--muted)}
       <span id="reel-n">1 de 5</span>
       <button class="btn" type="button" id="reel-next">Siguiente</button>
     </div>
+    <svg class="flor izq" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="flor der" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   </section>
+  <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
 
   <section aria-labelledby="t-deseos">
     <svg class="sprig" viewBox="0 0 150 30" aria-hidden="true"><use href="#sprig"/></svg>
@@ -465,7 +551,9 @@ footer p{font-size:.9rem;color:var(--muted)}
       <p class="form-msg" id="w-msg" role="status"></p>
     </form>
     <div class="wall" id="wall" aria-live="polite"></div>
+    <svg class="flor izq" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg><svg class="flor der" viewBox="0 0 220 220" aria-hidden="true"><use href="#bouquet"/></svg>
   </section>
+  <svg class="spray" viewBox="0 0 320 90" aria-hidden="true"><use href="#spray"/></svg>
 </main>
 
 <footer>
@@ -483,7 +571,7 @@ footer p{font-size:.9rem;color:var(--muted)}
   var LUGAR = "Santa María Malacatepec";
   // Pega aquí la URL de tu Apps Script (termina en /exec). Si la dejas vacía,
   // los mensajes solo se ven en el teléfono de quien los escribe (modo prueba).
-  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3SB2uABO1zAtTwZOVfBoWLz95paQc1dH9zv1lx6HPwDe2H_gbyV2b_bxkVIsmlb823g/exec";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyk8PLi8sO3dJtFQRSf_5sN20ToId1ldK2cfkHFou-MDtaN3myNcAdohKUc35EoOzUYaQ/exec";
   /* ========================================= */
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
